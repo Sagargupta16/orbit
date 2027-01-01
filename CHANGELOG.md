@@ -6,6 +6,14 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ---
 
+## 0.2.4 - 2027-01-01
+
+Sign-in is matched on the provider account.
+
+### Security
+
+- Stricter identity checks at sign-in: an orbit account stays with the GitHub or Google account that created it.
+
 ## 0.2.3 - 2026-10-24
 
 The backend lockfile picks up the certifi security fix.

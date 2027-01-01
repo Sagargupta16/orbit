@@ -1,7 +1,7 @@
 {
   "name": "orbit-frontend",
   "private": true,
-  "version": "0.2.3",
+  "version": "0.2.4",
   "packageManager": "pnpm@12.25.1",
   "type": "module",
   "scripts": {
