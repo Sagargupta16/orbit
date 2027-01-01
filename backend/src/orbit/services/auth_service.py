@@ -1,8 +1,8 @@
 """Authentication service: OAuth login/registration, token refresh, account ops.
 
 Identity is keyed on (auth_provider, auth_provider_id), NOT email. Email only
-links a provider to a pre-existing provider-less account; cross-provider linking
-on a shared email is refused to prevent account takeover.
+links a provider to a pre-existing provider-less account; an account that already
+has an identity is never moved to another one on a shared email.
 """
 
 import logging
@@ -70,9 +70,9 @@ class AuthService:
         if user is None:
             existing = self._get_user_by_email(email)
             if existing is not None:
-                if existing.auth_provider and existing.auth_provider != provider:
+                if existing.auth_provider:
                     logger.warning(
-                        "OAuth login refused: email linked to %s, not %s",
+                        "OAuth login refused: email linked to another %s identity (via %s)",
                         existing.auth_provider,
                         provider,
                     )
@@ -80,8 +80,8 @@ class AuthService:
                         status_code=status.HTTP_409_CONFLICT,
                         detail=(
                             "This email is already registered with a different "
-                            f"sign-in provider ({existing.auth_provider}). "
-                            "Please sign in with that provider."
+                            f"sign-in account ({existing.auth_provider}). "
+                            "Please sign in with that account."
                         ),
                     )
                 user = existing
